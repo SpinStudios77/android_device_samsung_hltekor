@@ -19,7 +19,9 @@ include device/samsung/hlte-common/BoardConfigCommon.mk
 TARGET_OTA_ASSERT_DEVICE := hlte,hltekor,hltektt,hltelgt,hlteskt
 
 # Init
-TARGET_INIT_VENDOR_LIB :=  libinit_hltekor
+TARGET_INIT_VENDOR_LIB := libinit_hltekor
+# Lineage 22+ init takes the vendor init lib from this soong config variable.
+$(call soong_config_set,libinit,vendor_init_lib,//device/samsung/hltekor:libinit_hltekor)
 
 # Kernel
 TARGET_KERNEL_CONFIG := lineage_hltekor_defconfig

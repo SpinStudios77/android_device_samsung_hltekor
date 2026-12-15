@@ -23,7 +23,8 @@ $(call inherit-product, vendor/samsung/hltekor/hltekor-vendor.mk)
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 
-# NFC
+# NFC: Broadcom BCM2079x through the legacy nfc_nci HAL (hardware/broadcom/nfc, kept
+# building on LineageOS 23.2 by Android-ThreeTen-Project) behind HIDL nfc@1.0.
 $(call inherit-product, device/samsung/hlte-common/nfc/bcm2079x/product.mk)
 
 # Common hlte
