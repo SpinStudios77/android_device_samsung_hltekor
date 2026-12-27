@@ -41,6 +41,7 @@ void vendor_load_properties()
 
     if (bootloader.find("N900K") == 0) {
         /* hltektt - KT Corp (formerly Korea Telecom) */
+        property_override("ro.build.flavor", "hltektt-user");
         property_override("ro.build.description", "hltektt-user 5.0 LRX21V N900KKKU0GOC4 release-keys");
         set_ro_product_prop("device", "hltektt");
         set_ro_product_prop("fingerprint", "samsung/hltektt/hltektt:5.0/LRX21V/N900KKKU0GOC4:user/release-keys");
@@ -48,6 +49,7 @@ void vendor_load_properties()
         set_ro_product_prop("name", "hltektt");
     } else if (bootloader.find("N900L") == 0) {
         /* hltelgt - LG Uplus */
+        property_override("ro.build.flavor", "hltelgt-user");
         property_override("ro.build.description", "hltelgt-user 5.0 LRX21V N900LKLU0GPI1 release-keys");
         set_ro_product_prop("device", "hltelgt");
         set_ro_product_prop("fingerprint", "samsung/hltelgt/hltelgt:5.0/LRX21V/N900LKLU0GPI1:user/release-keys");
@@ -55,6 +57,7 @@ void vendor_load_properties()
         set_ro_product_prop("name", "hltelgt");
     } else if (bootloader.find("N900S") == 0) {
         /* hlteskt - SK Telecom */
+        property_override("ro.build.flavor", "hlteskt-user");
         property_override("ro.build.description", "hlteskt-user 5.0 LRX21V N900SKSU0GPI1 release-keys");
         set_ro_product_prop("device", "hlteskt");
         set_ro_product_prop("fingerprint", "samsung/hlteskt/hlteskt:5.0/LRX21V/N900SKSU0GPI1:user/release-keys");

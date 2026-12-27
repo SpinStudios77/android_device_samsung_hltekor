@@ -20,3 +20,10 @@ $(call inherit-product, device/samsung/hltekor/full_hlte.mk)
 
 PRODUCT_DEVICE := hltekor
 PRODUCT_NAME := lineage_hltekor
+
+# Names of the original software. These are the ones of the SM-N900S; init_hlte.cpp sets the ones
+# of the SM-N900K and SM-N900L
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=hlteskt \
+    BuildFlavor=hlteskt-user \
+    BuildDesc="hlteskt-user 5.0 LRX21V N900SKSU0GPI1 release-keys"
