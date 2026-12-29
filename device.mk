@@ -21,7 +21,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_full.mk)
 $(call inherit-product, vendor/samsung/hltekor/hltekor-vendor.mk)
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+# The framework overlay is the one of hlte: with another one, the framework and all apps would be
+# built again for each model. RadioTypesOverlayHlteGsm has what differs.
+DEVICE_PACKAGE_OVERLAYS += device/samsung/hlte/overlay $(LOCAL_PATH)/overlay
+PRODUCT_PACKAGES += RadioTypesOverlayHlteGsm
 
 # NFC: Broadcom BCM2079x through the legacy nfc_nci HAL (hardware/broadcom/nfc, kept
 # building on LineageOS 23.2 by Android-ThreeTen-Project) behind HIDL nfc@1.0.
